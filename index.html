@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030510">
+  <meta name="description" content="BLUE，出生於 Europop 的藍色外星人。深空、霓虹、Eurodance，與一艘慢慢靠近的飛船。">
+  <title>BLUE — Europop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23030510' width='64' height='64' rx='14'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%233c7dff'/%3E%3Ccircle cx='25' cy='30' r='4' fill='%23e9fbff'/%3E%3Ccircle cx='39' cy='30' r='4' fill='%23e9fbff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="booting">
+  <div id="intro" role="dialog" aria-label="進場：飛船靠近藍星">
+    <canvas id="space"></canvas>
+    <div class="css-ship-layer" aria-hidden="true">
+      <div class="css-planet"></div>
+      <div class="css-ship">
+        <i class="flame"></i>
+        <i class="wing left"></i>
+        <i class="wing right"></i>
+        <i class="hull"></i>
+        <i class="cockpit"></i>
+      </div>
+    </div>
+    <div class="intro-shade"></div>
+    <div class="hud-frame" aria-hidden="true"></div>
+    <header class="hud-top">
+      <span>EUROPOP DEEP SPACE</span>
+      <span id="range">092000 KM</span>
+      <span>CH.65</span>
+    </header>
+    <div class="hud-copy">
+      <p class="kicker" id="phase-kicker">INCOMING SIGNAL</p>
+      <h1 id="phase-title">深空裡有一點藍</h1>
+      <p id="phase-sub">訊號從 Europop 的方向飄過來</p>
+    </div>
+    <footer class="hud-bottom">
+      <span id="telemetry">SYS // LOCKING</span>
+      <div class="approach"><span id="approach-fill"></span></div>
+      <button type="button" id="skip-intro">跳過進場</button>
+    </footer>
+  </div>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <div id="site" inert aria-hidden="true">
+    <div class="nav-wrap">
+      <div class="shell nav">
+        <a class="brand" href="#home" data-nav="home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span class="brand-text">
+            <strong>BLUE</strong>
+            <small>BORN IN EUROPOP</small>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+          <span class="sr">選單</span>
+        </button>
+        <nav id="nav-links" class="nav-links">
+          <a href="#home" data-nav="home">主頁</a>
+          <a href="#about" data-nav="about">關於</a>
+          <a href="#log" data-nav="log">航行紀錄</a>
+          <a href="#gallery" data-nav="gallery">Gallery</a>
+        </nav>
+      </div>
+    </div>
+
+    <main>
+      <section id="home" class="view active">
+        <div class="shell hero-grid">
+          <div class="portrait-wrap">
+            <p class="side-label">SPECIES · BLUE ALIEN</p>
+            <button class="portrait" type="button" id="portrait-btn" aria-label="跟 BLUE 打個招呼">
+              <span class="ring"></span>
+              <svg class="alien" viewBox="0 0 360 460" role="img" aria-label="藍色外星人 BLUE">
+                <defs>
+                  <radialGradient id="skin" cx="50%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="#c6ecff"/>
+                    <stop offset="38%" stop-color="#4c86ff"/>
+                    <stop offset="100%" stop-color="#16398a"/>
+                  </radialGradient>
+                  <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#17315f"/>
+                    <stop offset="100%" stop-color="#070c16"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="180" cy="214" rx="158" ry="170" fill="none" stroke="rgba(150,230,255,0.28)" stroke-width="1.5"/>
+                <ellipse cx="180" cy="214" rx="132" ry="146" fill="none" stroke="rgba(90,190,255,0.18)" stroke-width="1"/>
+                <path d="M28 392 Q180 292 332 392 L348 460 H12 Z" fill="url(#suit)"/>
+                <path d="M118 348 H242" stroke="#5cf6ff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                <path d="M150 366 H210" stroke="#ff4ecd" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                <rect x="158" y="286" width="44" height="52" rx="16" fill="url(#skin)"/>
+                <ellipse cx="180" cy="196" rx="96" ry="112" fill="url(#skin)"/>
+                <path d="M96 176 Q38 150 52 246 Q86 214 108 196" fill="#2457c8"/>
+                <path d="M264 176 Q322 150 308 246 Q274 214 252 196" fill="#2457c8"/>
+                <path d="M168 78 Q180 28 192 78" fill="none" stroke="#9aefff" stroke-width="3"/>
+                <circle cx="180" cy="26" r="6" fill="#5cf6ff"/>
+                <g class="eyes">
+                  <ellipse cx="140" cy="190" rx="34" ry="24" fill="#071018"/>
+                  <ellipse cx="220" cy="190" rx="34" ry="24" fill="#071018"/>
+                  <g class="pupils">
+                    <ellipse cx="146" cy="190" rx="16" ry="16" fill="#e9fbff"/>
+                    <ellipse cx="226" cy="190" rx="16" ry="16" fill="#e9fbff"/>
+                    <ellipse cx="150" cy="190" rx="7" ry="8" fill="#081226"/>
+                    <ellipse cx="230" cy="190" rx="7" ry="8" fill="#081226"/>
+                    <ellipse cx="140" cy="184" rx="5" ry="3" fill="#ffffff"/>
+                    <ellipse cx="220" cy="184" rx="5" ry="3" fill="#ffffff"/>
+                  </g>
+                </g>
+                <path d="M154 242 Q180 260 206 242" fill="none" stroke="#102454" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="112" cy="214" rx="12" ry="7" fill="#7eb6ff" opacity="0.45"/>
+                <ellipse cx="248" cy="214" rx="12" ry="7" fill="#7eb6ff" opacity="0.45"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="hero-copy">
+            <p class="kicker">ORIGIN · EUROPOP</p>
+            <h2 class="display">我是 BLUE</h2>
+            <p class="lede">出生在節拍比重力更重要的地方。我把宇宙當成舞池，把每顆星球的夜色收進航線裡。</p>
+            <dl class="stat-row">
+              <div>
+                <dt>出生地</dt>
+                <dd>Europop</dd>
+              </div>
+              <div>
+                <dt>狀態</dt>
+                <dd>正在靠近</dd>
+              </div>
+              <div>
+                <dt>燃料</dt>
+                <dd>Eurodance</dd>
+              </div>
+            </dl>
+            <div class="cta">
+              <a class="btn primary" href="#about">讀我的檔案</a>
+              <a class="btn" href="#log">航行紀錄</a>
+            </div>
+          </div>
+        </div>
+        <div class="marquee" aria-hidden="true">
+          <div>
+            <span>EUROPOP</span><span>DEEP SPACE</span><span>EURODANCE</span><span>NEON BLUE</span><span>ZERO GRAVITY</span><span>STARLIGHT FLOOR</span>
+            <span>EUROPOP</span><span>DEEP SPACE</span><span>EURODANCE</span><span>NEON BLUE</span><span>ZERO GRAVITY</span><span>STARLIGHT FLOOR</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="view">
+        <div class="shell page">
+          <header class="page-head">
+            <p class="kicker">DOSSIER · 01</p>
+            <h2>關於這隻藍色外星人</h2>
+            <p class="lede">檔案已解鎖。以下是 BLUE 願意公開的部分——其餘的，還在某顆星球的副歌裡。</p>
+          </header>
+
+          <div class="split">
+            <div class="prose">
+              <p>我是 BLUE，出生地寫著 Europop。那裡沒有普通的街道，只有一座永遠不打烊的舞廳：低音先落地，星光隨後才亮起來。我的皮膚是藍的，不是因為心情，是因為我天生就長在這個頻率裡。</p>
+              <p>別人學走路的時候，我在學怎麼把一個節拍帶進下一個星系。Eurodance 是我的母語，合成器是家裡的燈。我喜歡跳舞，喜歡鼓點一進來、整艘船都跟著亮起來的感覺。零重力也沒關係，地板不配合，我就自己轉。</p>
+              <p>現在我靠駕船旅行。航線不固定，標準只有一個：那個星球的夜色值不值得停下來。我常把遠處的藍光誤認為舞台，也會為了一小段旋律多繞半圈軌道。如果你看見一艘船從很深的地方慢慢靠近，船尾拖著藍白色的引擎光，那就是我在打招呼。</p>
+              <p>人們問我為什麼一直是藍的。我說，宇宙很大，值得留一個顏色給跳舞的人。Europop 把我送出來，我還沒打算真正落地。下一站不一定有名字，但一定有節拍。</p>
+            </div>
+            <aside class="dossier">
+              <p class="kicker">CLEARANCE</p>
+              <h3>BLUE</h3>
+              <dl>
+                <div><dt>物種</dt><dd>藍色外星人</dd></div>
+                <div><dt>出生地</dt><dd>Europop</dd></div>
+                <div><dt>呼號</dt><dd>BLUE</dd></div>
+                <div><dt>現任</dt><dd>深空舞池旅人</dd></div>
+                <div><dt>語言</dt><dd>節拍、星圖、地球語</dd></div>
+                <div><dt>船</dt><dd>自用巡航艇，船尾偏藍</dd></div>
+              </dl>
+            </aside>
+          </div>
+
+          <div class="card-grid">
+            <article class="glass">
+              <p class="kicker">LIKES</p>
+              <h3>會讓我繞路的事</h3>
+              <ul>
+                <li>跳舞，尤其是沒人規定舞步的時候</li>
+                <li>Eurodance、合成器、凌晨還亮著的舞池</li>
+                <li>宇宙旅行，以及值得為此減速的夜景</li>
+                <li>把一整顆星球的燈光調成藍</li>
+              </ul>
+            </article>
+            <article class="glass">
+              <p class="kicker">DISLIKES</p>
+              <h3>我會直接跳過</h3>
+              <ul>
+                <li>靜音模式</li>
+                <li>沒有鼓點的降落程序</li>
+                <li>灰掉的天空</li>
+                <li>把旅行稱為浪費燃料的人</li>
+              </ul>
+            </article>
+            <article class="glass">
+              <p class="kicker">ORBIT DAY</p>
+              <h3>船上的一天</h3>
+              <ol class="day">
+                <li><strong>04:00</strong><span>預熱合成器，確認藍光還在</span></li>
+                <li><strong>09:00</strong><span>對星圖。迷路的話就跟著低音走</span></li>
+                <li><strong>13:00</strong><span>停機坪最適合跳舞，回音很誠實</span></li>
+                <li><strong>22:00</strong><span>船頭對準下一顆會發光的夜</span></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="log" class="view">
+        <div class="shell page">
+          <header class="page-head">
+            <p class="kicker">FLIGHT LOG · FICTION</p>
+            <h2>航行紀錄</h2>
+            <p class="lede">完全發生在 Europop 曆法裡的履歷。沒有一間公司來核對過，節拍核對過。</p>
+          </header>
+
+          <ol class="timeline">
+            <li>
+              <div class="when">軌道曆 65 — 現在</div>
+              <h3>獨立旅人 / 船長</h3>
+              <p>自駕巡航，專載節奏與夜色。接送會跳舞的夜晚，不接沉默的貨。航線公開在星圖的藍色註記裡。</p>
+            </li>
+            <li>
+              <div class="when">軌道曆 61 — 64</div>
+              <h3>Europop Night Orbit · 主舞</h3>
+              <p>帶著巡演穿越三個星區，把舞池做進停機坪。負責開場那一分鐘：燈先暗、船先近、人才開始呼吸。</p>
+            </li>
+            <li>
+              <div class="when">軌道曆 58 — 60</div>
+              <h3>藍星俱樂部 · 燈光旅人</h3>
+              <p>客座視覺。任務說明只有一句：讓整顆星球看起來正在跟著副歌發光。提前完成，因為我自己就是那個顏色。</p>
+            </li>
+            <li>
+              <div class="when">軌道曆 54 — 58</div>
+              <h3>Europop 軌道學院 · 節奏導航</h3>
+              <p>主修怎麼在沒有北方的地方找路。畢業作品是一條只在鼓點上成立的航線，評審說不實用，觀眾說再播一次。</p>
+            </li>
+          </ol>
+
+          <div class="split log-bottom">
+            <article class="glass">
+              <p class="kicker">SIGNAL STRENGTH</p>
+              <h3>能力</h3>
+              <ul class="skills">
+                <li><span>Eurodance</span><b>98</b><div class="meter"><i data-level="98%"></i></div></li>
+                <li><span>即興跳舞</span><b>95</b><div class="meter"><i data-level="95%"></i></div></li>
+                <li><span>星際導航</span><b>90</b><div class="meter"><i data-level="90%"></i></div></li>
+                <li><span>霓虹視覺</span><b>88</b><div class="meter"><i data-level="88%"></i></div></li>
+                <li><span>地球語</span><b>74</b><div class="meter"><i data-level="74%"></i></div></li>
+                <li><span>飛船維修</span><b>70</b><div class="meter"><i data-level="70%"></i></div></li>
+              </ul>
+              <p class="fine">維修僅限會發光的部分。其餘請找真正的工程師。</p>
+            </article>
+            <article class="glass">
+              <p class="kicker">STATIONED AT</p>
+              <h3>目前可做的事</h3>
+              <ul class="offers">
+                <li>巡演開場：把飛船從很遠的地方開到舞池正中央</li>
+                <li>零重力編舞指導，地板缺席也可以</li>
+                <li>把夜色調成藍，包含星球、艙內與心情</li>
+                <li>星圖採集：記錄值得停留的夜晚</li>
+              </ul>
+              <p class="fine">這是虛構委託單。想換成真的聯絡方式，直接改這一段文字就行。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="view">
+        <div class="shell page">
+          <header class="page-head">
+            <p class="kicker">GALLERY · VISUAL SIGNAL</p>
+            <h2>畫面傳輸</h2>
+            <p class="lede">上面是旅途裡的訊號草圖。下面的格子留給我自己的照片——你把圖放進 <code>images</code>，重新整理就能換上。</p>
+          </header>
+
+          <div class="gallery-grid signals" id="signal-grid">
+            <figure class="art art-planet">
+              <figcaption><span>01</span>藍星近地</figcaption>
+            </figure>
+            <figure class="art art-eq">
+              <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <figcaption><span>02</span>Eurodance 頻率</figcaption>
+            </figure>
+            <figure class="art art-map">
+              <figcaption><span>03</span>星圖摘記</figcaption>
+            </figure>
+            <figure class="art art-floor">
+              <figcaption><span>04</span>停機坪舞池</figcaption>
+            </figure>
+          </div>
+
+          <h3 class="slot-title">你的外星人照片</h3>
+          <p class="fine slot-help">檔名用 <code>01.jpg</code> 到 <code>06.jpg</code>（也接受 png、webp、gif），放進網站的 <code>images</code> 資料夾。例如 <code>images/01.jpg</code>。</p>
+          <div class="gallery-grid" id="photo-grid">
+            <figure class="slot" data-name="01" data-caption="近照"><span class="slot-no">01</span><strong>等待傳輸</strong><em>images/01.jpg</em></figure>
+            <figure class="slot" data-name="02" data-caption="船上"><span class="slot-no">02</span><strong>等待傳輸</strong><em>images/02.jpg</em></figure>
+            <figure class="slot" data-name="03" data-caption="跳舞"><span class="slot-no">03</span><strong>等待傳輸</strong><em>images/03.jpg</em></figure>
+            <figure class="slot" data-name="04" data-caption="夜色"><span class="slot-no">04</span><strong>等待傳輸</strong><em>images/04.jpg</em></figure>
+            <figure class="slot" data-name="05" data-caption="星圖"><span class="slot-no">05</span><strong>等待傳輸</strong><em>images/05.jpg</em></figure>
+            <figure class="slot" data-name="06" data-caption="另一個藍"><span class="slot-no">06</span><strong>等待傳輸</strong><em>images/06.jpg</em></figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="shell foot-row">
+        <p>BLUE · 出生地 Europop · 視覺主題致敬 Eiffel 65〈Blue (Da Ba Dee)〉，這是個人頁，不是官方網站。</p>
+        <button type="button" id="replay" class="btn tiny">再看一次進場</button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="lightbox">
+    <button type="button" id="lightbox-close" class="btn tiny">關閉</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
